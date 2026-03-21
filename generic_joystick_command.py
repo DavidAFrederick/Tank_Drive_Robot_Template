@@ -31,7 +31,7 @@ class Generic_JoyStick_Command(Command):
         self.addRequirements(self._subsystem)  
 
     def initialize(self):
-        self._speed = self._controller.getLeftY()
+        self._speed = self._controller.getRightY()
         self._subsystem.spin_brushless_motor(self._speed)
 
     def execute(self):

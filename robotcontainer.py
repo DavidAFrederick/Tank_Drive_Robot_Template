@@ -13,8 +13,10 @@ import wpilib
 from commands2.button import CommandXboxController
 from dc_motor_subsystem import DC_Motor_Subsystem
 from brushless_motor_subsystem import Brushless_Motor_Subsystem
+from drivetrain_subsystem import Drivetrain_Subsystem
 from generic_joystick_command import Generic_JoyStick_Command
 from generic_button_command import Generic_Button_Command
+from drivetrain_command import DriveTrain_Command
 
 class RobotContainer:
     """
@@ -30,6 +32,8 @@ class RobotContainer:
         self._dc_motor = DC_Motor_Subsystem()
         self._brushless_motor = Brushless_Motor_Subsystem()
         self._brushless_motor.setDefaultCommand(Generic_JoyStick_Command( self._brushless_motor, self._driver_controller))
+        self._drivetrain = Drivetrain_Subsystem()
+        self._drivetrain.setDefaultCommand(DriveTrain_Command(self._drivetrain, self._driver_controller))
 
         # Configure the button bindings
         self.configureButtonBindings()
